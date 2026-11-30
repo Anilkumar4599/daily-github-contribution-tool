@@ -568,5 +568,11 @@
     "domain": "Inventory",
     "task": "Create a minimum-stock and maximum-stock calculator.",
     "completed": true
+  },
+  "2026-11-30": {
+    "task_id": 146,
+    "domain": "Inventory",
+    "task": "Build a monthly inventory KPI report.",
+    "completed": true
   }
 }

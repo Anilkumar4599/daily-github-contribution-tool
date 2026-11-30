@@ -1,0 +1,96 @@
+# Day 146 – Git Commands History
+## Monthly Inventory KPI Report
+Date: 30 November 2026
+
+### 1. Navigate to repository
+```bash
+cd ~/Downloads/Daily_GitHub_Contribution_Tool
+```
+
+### 2. Select and verify Day 146
+```bash
+python daily_github.py --task 146
+```
+
+### 3. Project folder
+```text
+Inventory/Day_146_Monthly_Inventory_KPI_Report/
+```
+
+Files created:
+- inventory_kpi_sample.csv
+- monthly_inventory_kpi_report.py
+- README.md
+
+### 4. Validate Python script
+```bash
+python -m py_compile "Inventory/Day_146_Monthly_Inventory_KPI_Report/monthly_inventory_kpi_report.py"
+```
+
+### 5. Run the report
+```bash
+python "Inventory/Day_146_Monthly_Inventory_KPI_Report/monthly_inventory_kpi_report.py"
+```
+
+### 6. Stage only the required files
+```bash
+git add daily_github.py
+git add "Inventory/Day_146_Monthly_Inventory_KPI_Report/inventory_kpi_sample.csv"
+git add "Inventory/Day_146_Monthly_Inventory_KPI_Report/monthly_inventory_kpi_report.py"
+git add "Inventory/Day_146_Monthly_Inventory_KPI_Report/README.md"
+```
+
+### 7. Check staged changes
+```bash
+git diff --cached --check
+git status
+```
+
+Note: A minor blank-line-at-EOF warning was reported for README.md. The commit was successful.
+
+### 8. Commit project
+```bash
+git commit -m "Complete Day 146 monthly inventory KPI report"
+```
+
+Project commit: `1eae2ed`
+
+### 9. Push project to GitHub
+```bash
+git push origin main
+```
+
+Result: Successfully pushed to origin/main.
+
+### 10. Mark Day 146 completed
+```bash
+python daily_github.py --task 146 --complete
+```
+
+Result: Marked today's task #146 as complete.
+
+### 11. Verify task completion
+```bash
+python daily_github.py --task 146
+```
+
+Verified status: COMPLETED
+
+### 12. Final project verification
+```bash
+git status
+git log -2 --oneline
+```
+
+Project commit: `1eae2ed`
+Previous commit: `ced0d5e`
+
+### Day 146 Completion Summary
+- Monthly inventory KPI report created.
+- Sample CSV dataset prepared.
+- Python calculations and validations tested.
+- README documentation completed.
+- Project committed and pushed to GitHub.
+- Daily task #146 marked COMPLETED.
+
+Tracker command-history update: Pending.
