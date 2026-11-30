@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
 Daily GitHub Contribution Tool
-A small, honest daily practice system for building useful GitHub activity.
 
 Usage:
     python daily_github.py
     python daily_github.py --status
     python daily_github.py --complete
     python daily_github.py --open
+    python daily_github.py --task 146
+    python daily_github.py --task 146 --complete
 """
 
 from pathlib import Path
@@ -31,20 +32,43 @@ def save_json(path, data):
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
-def today_task(tasks, log):
+def today_task(tasks, log, task_override=None):
     today = date.today().isoformat()
+
+    # Use the manually selected task when provided.
+    if task_override is not None:
+        return task_override
+
+    # Otherwise, retain the task already recorded for today.
     if today in log:
         return log[today]["task_id"]
-    # Rotate through the 200-task bank by calendar day.
+
+    # Default calendar-based selection.
     day_number = date.today().toordinal()
     return ((day_number - 1) % len(tasks)) + 1
 
 
-def show_status(tasks, log):
+def find_task(tasks, task_id):
+    return next(
+        (task for task in tasks if task["id"] == task_id),
+        None
+    )
+
+
+def show_status(tasks, log, task_override=None):
     today = date.today().isoformat()
-    tid = today_task(tasks, log)
-    task = tasks[tid - 1]
-    done = today in log and log[today].get("completed", False)
+    tid = today_task(tasks, log, task_override)
+    task = find_task(tasks, tid)
+
+    if task is None:
+        print(f"Task #{tid} was not found in tasks.json.")
+        return
+
+    done = (
+        today in log
+        and log[today].get("task_id") == tid
+        and log[today].get("completed", False)
+    )
 
     print("\n=== DAILY GITHUB CONTRIBUTION ===")
     print(f"Date   : {today}")
@@ -56,22 +80,28 @@ def show_status(tasks, log):
     print("\nSuggested workflow:")
     print("  1. Create/update a file for today's work.")
     print("  2. Test it or review the result.")
-    print("  3. git add .")
+    print("  3. Stage only the required files.")
     print('  4. git commit -m "Day: daily learning task"')
     print("  5. git push")
     print()
 
 
-def complete_task(tasks, log):
+def complete_task(tasks, log, task_override=None):
     today = date.today().isoformat()
-    tid = today_task(tasks, log)
-    task = tasks[tid - 1]
+    tid = today_task(tasks, log, task_override)
+    task = find_task(tasks, tid)
+
+    if task is None:
+        print(f"Task #{tid} was not found in tasks.json.")
+        return
+
     log[today] = {
         "task_id": tid,
         "domain": task["domain"],
         "task": task["task"],
         "completed": True
     }
+
     save_json(LOG_FILE, log)
     print(f"Marked today's task #{tid} as complete.")
     print("Now commit the actual work to GitHub when ready.")
@@ -92,10 +122,35 @@ def run_git(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Daily GitHub Contribution Tool")
-    parser.add_argument("--status", action="store_true", help="Show today's task")
-    parser.add_argument("--complete", action="store_true", help="Mark today's task complete")
-    parser.add_argument("--open", action="store_true", help="Show Git status")
+    parser = argparse.ArgumentParser(
+        description="Daily GitHub Contribution Tool"
+    )
+
+    parser.add_argument(
+        "--status",
+        action="store_true",
+        help="Show today's task"
+    )
+
+    parser.add_argument(
+        "--complete",
+        action="store_true",
+        help="Mark the selected task complete"
+    )
+
+    parser.add_argument(
+        "--open",
+        action="store_true",
+        help="Show Git status"
+    )
+
+    parser.add_argument(
+        "--task",
+        type=int,
+        metavar="ID",
+        help="Select a specific task ID"
+    )
+
     args = parser.parse_args()
 
     tasks = load_json(TASKS_FILE, [])
@@ -105,12 +160,21 @@ def main():
         print("tasks.json is missing or empty.")
         return
 
+    if args.task is not None and find_task(tasks, args.task) is None:
+        print(f"Invalid task ID: {args.task}")
+        print(
+            f"Available task IDs: "
+            f"{min(t['id'] for t in tasks)} to "
+            f"{max(t['id'] for t in tasks)}"
+        )
+        return
+
     if args.complete:
-        complete_task(tasks, log)
+        complete_task(tasks, log, args.task)
     elif args.open:
         run_git(["status"])
     else:
-        show_status(tasks, log)
+        show_status(tasks, log, args.task)
 
 
 if __name__ == "__main__":
