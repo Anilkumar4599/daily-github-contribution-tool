@@ -1,0 +1,83 @@
+
+DAY 147 – GIT COMMANDS HISTORY
+Project: Slow-Moving Inventory Report
+Date: 01-Dec-2026
+
+1. SELECT DAY 147
+python daily_github.py --task 147
+
+2. CREATE PROJECT FOLDER
+mkdir -p "Inventory/Day_147_Slow_Moving_Inventory_Report"
+
+3. CREATE SAMPLE CSV
+notepad "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory.csv"
+
+4. VERIFY CSV
+cat "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory.csv"
+
+5. CREATE PYTHON REPORT
+notepad "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory_report.py"
+
+6. CHECK PYTHON SYNTAX
+python -m py_compile "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory_report.py"
+
+7. RUN INVENTORY REPORT
+python "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory_report.py"
+
+8. INPUT VALIDATION TEST
+Temporarily changed HDD stock quantity to -5.
+Ran the Python report.
+Expected validation error received:
+Current stock must be a non-negative whole number.
+
+Restored HDD stock quantity to 22.
+Reran the report successfully.
+
+9. CREATE README
+notepad "Inventory/Day_147_Slow_Moving_Inventory_Report/README.md"
+
+10. FINAL LOCAL VERIFICATION
+python -m py_compile "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory_report.py"
+
+python "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory_report.py"
+
+11. STAGE PROJECT FILES
+git add "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory.csv"
+
+git add "Inventory/Day_147_Slow_Moving_Inventory_Report/slow_moving_inventory_report.py"
+
+git add "Inventory/Day_147_Slow_Moving_Inventory_Report/README.md"
+
+12. CHECK STAGED FILES
+git diff --cached --check
+git status
+
+13. PROJECT COMMIT
+git commit -m "Complete Day 147 slow-moving inventory report"
+
+Project commit: a2ce4d4
+
+14. PUSH PROJECT
+git push origin main
+
+15. MARK DAILY TASK COMPLETED
+python daily_github.py --task 147 --complete
+
+16. VERIFY DAILY TASK
+python daily_github.py --task 147
+
+17. DAY 147 RESULTS
+Total Inventory Items: 5
+Total Stock Quantity: 70 units
+Total Inventory Value: Rs. 4,63,500
+Slow-Moving Items: 2
+Slow-Moving Stock Value: Rs. 82,000
+Never-Issued Items: 1
+Never-Issued Stock Value: Rs. 87,500
+
+Input validation: Passed
+Python syntax check: Passed
+Report execution: Passed
+
+Project commit: a2ce4d4
+Daily tracker update: Pending final verification.
