@@ -1,0 +1,4 @@
+test_case_id,scenario,received_qty,damaged_qty,expected_result
+TC-001,Valid damaged quantity,20,2,ACCEPT
+TC-002,Zero damaged quantity,20,0,REJECT
+TC-003,Damaged quantity exceeds received quantity,20,25,REJECT
