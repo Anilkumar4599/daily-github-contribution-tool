@@ -580,5 +580,11 @@
     "domain": "Inventory",
     "task": "Create a slow-moving inventory report.",
     "completed": true
+  },
+  "2026-12-02": {
+    "task_id": 148,
+    "domain": "Inventory",
+    "task": "Create a damaged-item tracking template.",
+    "completed": true
   }
 }
