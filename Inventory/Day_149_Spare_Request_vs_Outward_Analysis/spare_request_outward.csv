@@ -1,0 +1,6 @@
+request_id,request_date,project,item_code,item_name,requested_qty,outward_qty
+REQ-001,2026-12-01,Bangalore,ITM-001,2TB WD Surveillance HDD,10,8
+REQ-002,2026-12-01,Chennai,ITM-002,4G Router,5,5
+REQ-003,2026-12-02,Hyderabad,ITM-003,Lobby Camera,12,9
+REQ-004,2026-12-02,Pune,ITM-004,DCUPS,4,2
+REQ-005,2026-12-03,Mumbai,ITM-005,ATM Main Unit,3,3
