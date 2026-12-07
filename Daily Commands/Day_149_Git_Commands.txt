@@ -1,69 +1,143 @@
 
-DAY 148 – GIT COMMANDS HISTORY
-Project: Damaged-Item Tracking Template
-Date: 02-Dec-2026
+# DAY 149 – GIT COMMANDS HISTORY
 
-1. SELECT DAY 148
-python daily_github.py --task 148
+**Project:** Spare Request versus Outward Analysis
+**Date:** 07-Dec-2026
+**Domain:** Inventory
 
-2. CREATE PROJECT FOLDER
-mkdir -p "Inventory/Day_148_Damaged_Item_Tracking"
+## 1. SELECT DAY 149
 
-3. CREATE TRACKING TEMPLATE
-notepad "Inventory/Day_148_Damaged_Item_Tracking/damaged_item_tracking_template.csv"
+```bash
+python daily_github.py --task 149
+```
 
-4. CREATE TEST CASES
-notepad "Inventory/Day_148_Damaged_Item_Tracking/damage_tracking_test_cases.csv"
+## 2. CREATE PROJECT FOLDER
 
-5. CREATE README
-notepad "Inventory/Day_148_Damaged_Item_Tracking/README.md"
+```bash
+mkdir -p "Inventory/Day_149_Spare_Request_vs_Outward_Analysis"
+```
 
-6. VERIFY PROJECT FILES
-ls -l "Inventory/Day_148_Damaged_Item_Tracking"
+## 3. CREATE PROJECT FILES
 
-7. VERIFY CSV FILES
-cat "Inventory/Day_148_Damaged_Item_Tracking/damaged_item_tracking_template.csv"
+```bash
+notepad "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward.csv"
 
-cat "Inventory/Day_148_Damaged_Item_Tracking/damage_tracking_test_cases.csv"
+notepad "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward_analysis.py"
 
-8. STAGE PROJECT FILES
-git add "Inventory/Day_148_Damaged_Item_Tracking/damaged_item_tracking_template.csv"
+notepad "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/README.md"
+```
 
-git add "Inventory/Day_148_Damaged_Item_Tracking/damage_tracking_test_cases.csv"
+## 4. VERIFY PROJECT FILES
 
-git add "Inventory/Day_148_Damaged_Item_Tracking/README.md"
+```bash
+ls -l "Inventory/Day_149_Spare_Request_vs_Outward_Analysis"
+```
 
-9. CHECK STAGED FILES
+## 5. VERIFY SAMPLE INPUT
+
+```bash
+cat "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward.csv"
+```
+
+## 6. VERIFY PYTHON SCRIPT
+
+```bash
+python -m py_compile "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward_analysis.py"
+```
+
+## 7. RUN ANALYSIS
+
+```bash
+python "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward_analysis.py"
+```
+
+### Verified sample output
+
+- Total requests: 5
+- Requested quantity: 34 units
+- Outward quantity: 27 units
+- Pending quantity: 7 units
+- Fulfilment percentage: 79.41%
+
+Pending requests:
+- REQ-001: HDD – 2 units
+- REQ-003: Lobby Camera – 3 units
+- REQ-004: DCUPS – 2 units
+
+## 8. VERIFY VALIDATION
+
+Tested an outward quantity greater than the requested quantity.
+
+Expected validation:
+
+`Outward quantity cannot exceed requested quantity.`
+
+Restored the original sample data and verified the report again.
+
+## 9. STAGE PROJECT FILES
+
+```bash
+git add "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward.csv"
+
+git add "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/spare_request_outward_analysis.py"
+
+git add "Inventory/Day_149_Spare_Request_vs_Outward_Analysis/README.md"
+```
+
+## 10. CHECK AND COMMIT PROJECT
+
+```bash
 git diff --cached --check
 git status
+git commit -m "Complete Day 149 spare request versus outward analysis"
+```
 
-10. PROJECT COMMIT
-git commit -m "Complete Day 148 damaged-item tracking template"
+**Verified project commit:** `cf02750`
 
-11. PUSH PROJECT
+## 11. PUSH PROJECT
+
+```bash
 git push origin main
+```
 
-12. MARK DAILY TASK COMPLETED
-python daily_github.py --task 148 --complete
+**Project push:** Verified successfully.
 
-13. VERIFY DAILY TASK
-python daily_github.py --task 148
+## 12. MARK DAILY TASK COMPLETED
 
-14. UPDATE ANNUAL TRACKER
-echo "Day 148 | 02-Dec-2026 | Inventory | Damaged-Item Tracking Template | Completed" >> "Daily Tracker 2026"
+```bash
+python daily_github.py --task 149 --complete
+```
 
-15. TRACKER UPDATE FILES
-daily_log.json
-Daily Tracker 2026
-Daily Commands/Day_148_Git_Commands.txt
+## 13. VERIFY DAILY TASK
 
-16. FINAL VERIFICATION
+```bash
+python daily_github.py --task 149
+```
+
+**Verified status:** COMPLETED
+
+## 14. ANNUAL TRACKER
+
+Verified the existing entry:
+
+`Day 149 | 07-Dec-2026 | Inventory | Build a spare request versus outward analysis | Completed`
+
+Confirmed that duplicate entry was removed.
+
+## 15. FINAL TRACKER AND REPOSITORY VERIFICATION
+
+```bash
 git status
 git log -4 --oneline
-python daily_github.py --task 148
+python daily_github.py --task 149
+```
 
-PROJECT STATUS
-Project development: Completed
-Three test cases: Documented
-Project commit and push: Verify actual terminal result
-Daily tracker update: Pending final verification
+**Project development:** Completed
+**Sample input and expected output:** Verified
+**Validation test:** Passed
+**Project commit:** `cf02750`
+**Project push:** Successful
+**Daily task:** COMPLETED
+**Annual tracker:** Entry verified
+
+**Final tracker commit and push: Not required; the annual tracker entry was already committed.
