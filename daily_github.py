@@ -2,13 +2,18 @@
 """
 Daily GitHub Contribution Tool
 
+Task selection:
+    - If today's task is already recorded, show that same task.
+    - Otherwise, select the first task ID after the highest completed task ID.
+    - Use --task ID when you intentionally want to select a specific task.
+
 Usage:
     python daily_github.py
     python daily_github.py --status
     python daily_github.py --complete
     python daily_github.py --open
-    python daily_github.py --task 146
-    python daily_github.py --task 146 --complete
+    python daily_github.py --task 150
+    python daily_github.py --task 150 --complete
 """
 
 from pathlib import Path
@@ -32,6 +37,30 @@ def save_json(path, data):
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
+def next_sequential_task_id(tasks, log):
+    """Return the first task after the highest completed task ID."""
+    completed_ids = [
+        entry.get("task_id")
+        for entry in log.values()
+        if isinstance(entry, dict)
+        and entry.get("completed", False)
+        and isinstance(entry.get("task_id"), int)
+    ]
+
+    highest_completed_id = max(completed_ids, default=0)
+
+    next_task = next(
+        (
+            task
+            for task in sorted(tasks, key=lambda item: item["id"])
+            if task["id"] > highest_completed_id
+        ),
+        None,
+    )
+
+    return next_task["id"] if next_task else None
+
+
 def today_task(tasks, log, task_override=None):
     today = date.today().isoformat()
 
@@ -39,13 +68,12 @@ def today_task(tasks, log, task_override=None):
     if task_override is not None:
         return task_override
 
-    # Otherwise, retain the task already recorded for today.
+    # Preserve the task already recorded for today.
     if today in log:
         return log[today]["task_id"]
 
-    # Default calendar-based selection.
-    day_number = date.today().toordinal()
-    return ((day_number - 1) % len(tasks)) + 1
+    # Continue sequentially from the highest completed task.
+    return next_sequential_task_id(tasks, log)
 
 
 def find_task(tasks, task_id):
@@ -58,6 +86,11 @@ def find_task(tasks, task_id):
 def show_status(tasks, log, task_override=None):
     today = date.today().isoformat()
     tid = today_task(tasks, log, task_override)
+
+    if tid is None:
+        print("All tasks in tasks.json have been completed.")
+        return
+
     task = find_task(tasks, tid)
 
     if task is None:
@@ -89,10 +122,30 @@ def show_status(tasks, log, task_override=None):
 def complete_task(tasks, log, task_override=None):
     today = date.today().isoformat()
     tid = today_task(tasks, log, task_override)
+
+    if tid is None:
+        print("All tasks in tasks.json have been completed.")
+        return
+
     task = find_task(tasks, tid)
 
     if task is None:
         print(f"Task #{tid} was not found in tasks.json.")
+        return
+
+    # daily_log.json stores one task per date. Never overwrite another task.
+    existing_entry = log.get(today)
+    if existing_entry and existing_entry.get("task_id") != tid:
+        existing_id = existing_entry.get("task_id")
+        print(
+            f"Today's log already contains Task #{existing_id}. "
+            f"Task #{tid} was not saved, and the existing record was preserved."
+        )
+        print("The tracker stores one task per date. Continue with the next task on a new date.")
+        return
+
+    if existing_entry and existing_entry.get("completed", False):
+        print(f"Today's task #{tid} is already marked as complete.")
         return
 
     log[today] = {
