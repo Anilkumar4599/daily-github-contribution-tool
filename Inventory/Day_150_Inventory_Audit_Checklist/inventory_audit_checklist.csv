@@ -1,0 +1,9 @@
+audit_id,category,audit_check,system_qty,physical_qty,status,evidence,remarks
+AUD-001,Physical Stock,Compare physical stock with system stock,50,48,Pending,Physical count sheet,2 units shortage; recount and investigate
+AUD-002,Stock Inward,Match received items with purchase order and GRN,20,20,Completed,PO and GRN,Quantities matched
+AUD-003,Stock Outward,Match issued items with approved outward records,15,15,Completed,Issue register,Quantities matched
+AUD-004,Spare Inventory,Verify critical spare parts and minimum stock,12,10,Pending,Spare stock register,2 units shortage; check replenishment
+AUD-005,Damaged Stock,Identify and segregate damaged or unusable items,3,3,Completed,Damage register,Damaged items identified and segregated
+AUD-006,Pending Transactions,Check receipts and issues awaiting system entry,0,0,Pending,Pending transaction report,Confirm no open transactions
+AUD-007,Stock Ageing,Identify slow-moving and obsolete inventory,8,8,Completed,Ageing report,Review completed
+AUD-008,Reconciliation,Review and approve inventory variances,50,50,Pending,Reconciliation sheet,Approval pending
