@@ -1,0 +1,64 @@
+# DAY 151 – GIT COMMANDS HISTORY
+
+**Project:** Procurement Dashboard Sample Dataset
+**Date:** 10-Dec-2026
+**Domain:** Power BI
+
+## 1. SELECT TASK
+
+python daily_github.py
+
+Task selected: #151
+
+## 2. CREATE PROJECT FOLDER
+
+mkdir -p "Power BI/Day_151_Procurement_Dashboard_Dataset"
+
+## 3. CREATE PROJECT FILES
+
+- procurement_dashboard_sample.csv
+- README.md
+
+## 4. DATASET VALIDATION
+
+Total records: 12
+Ordered quantity: 280
+Received quantity: 243
+Pending quantity: 37
+Basic procurement value: Rs. 900300
+GST amount: Rs. 162054
+Total including GST: Rs. 1062354
+
+Quantity validation: PASSED
+
+## 5. PROJECT COMMIT
+
+git commit -m "Complete Day 151 procurement dashboard dataset"
+
+Project commit: 31948b1
+
+## 6. PROJECT PUSH
+
+git push origin main
+
+Project push: Successful
+
+## 7. MARK DAILY TASK COMPLETED
+
+python daily_github.py --task 151 --complete
+
+Daily task status: COMPLETED
+
+## 8. ANNUAL TRACKER
+
+Update:
+Daily Tracker 2026
+
+Entry:
+Day 151 | 10-Dec-2026 | Power BI | Create a sample dataset for a procurement dashboard | Completed
+
+## 9. FINAL VERIFICATION
+
+git status
+git log -4 --oneline
+python daily_github.py --task 151
