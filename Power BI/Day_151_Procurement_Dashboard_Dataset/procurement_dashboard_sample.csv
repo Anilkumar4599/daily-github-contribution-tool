@@ -1,0 +1,13 @@
+PO_Number,PO_Date,Project,Vendor,Item_Category,Item_Description,Qty_Ordered,Qty_Received,Unit_Cost_INR,GST_Rate_Percent,Expected_Delivery_Date,Actual_Receipt_Date,PO_Status,Invoice_Status
+PO-26011,2026-11-01,Project Alpha,PRAMA,Camera,CCTV Camera,20,20,8500,18,2026-11-08,2026-11-07,Received,Paid
+PO-26012,2026-11-02,Project Alpha,Oasis,HDD,2TB Surveillance HDD,10,8,10500,18,2026-11-10,2026-11-11,Partially Received,Pending
+PO-26013,2026-11-03,Project Beta,Texecom,Sensor,Door Sensor,15,15,4200,18,2026-11-12,2026-11-10,Received,Paid
+PO-26014,2026-11-04,Project Gamma,Aditya Infotech,Main Unit,ATM Main Unit,8,0,18500,18,2026-11-15,,Pending,Not Received
+PO-26015,2026-11-05,Project Alpha,Oasis,Cable,Network Cable,100,100,120,18,2026-11-12,2026-11-12,Received,Paid
+PO-26016,2026-11-06,Project Beta,PRAMA,Camera,CCTV Camera,12,10,8500,18,2026-11-14,2026-11-16,Partially Received,Pending
+PO-26017,2026-11-08,Project Gamma,Texecom,Alarm,Security Alarm,6,6,6200,18,2026-11-17,2026-11-15,Received,Paid
+PO-26018,2026-11-10,Project Beta,Aditya Infotech,HDD,2TB Surveillance HDD,5,0,10500,18,2026-11-20,,Pending,Not Received
+PO-26019,2026-11-12,Project Alpha,PRAMA,Main Unit,ATM Main Unit,4,4,18500,18,2026-11-22,2026-11-21,Received,Pending
+PO-26020,2026-11-15,Project Gamma,Oasis,Camera,CCTV Camera,10,10,8500,18,2026-11-25,2026-11-24,Received,Paid
+PO-26021,2026-11-18,Project Beta,Texecom,Cable,Network Cable,80,60,120,18,2026-11-28,2026-11-29,Partially Received,Pending
+PO-26022,2026-11-20,Project Alpha,Aditya Infotech,Sensor,Door Sensor,10,10,4200,18,2026-11-30,2026-11-28,Received,Paid
