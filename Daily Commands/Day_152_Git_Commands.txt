@@ -1,0 +1,86 @@
+# DAY 152 – GIT COMMANDS HISTORY
+
+**Project:** Procurement Dashboard KPIs
+**Date:** 15-Dec-2026
+**Domain:** Power BI
+
+## 1. SELECT TASK
+
+python daily_github.py
+
+Task selected: #152
+
+## 2. CREATE PROJECT FOLDER
+
+mkdir -p "Power BI/Day_152_Procurement_Dashboard_KPIs"
+
+## 3. CREATE PROJECT FILES
+
+- procurement_kpi_catalog.csv
+- validate_procurement_kpis.py
+- README.md
+
+## 4. COMPILE PYTHON SCRIPT
+
+python -m py_compile "Power BI/Day_152_Procurement_Dashboard_KPIs/validate_procurement_kpis.py"
+
+Compilation: Successful
+
+## 5. RUN POSITIVE VALIDATION
+
+python "Power BI/Day_152_Procurement_Dashboard_KPIs/validate_procurement_kpis.py"
+
+Results:
+- Total KPI records: 10
+- Unique KPI IDs: 10
+- Unique KPI names: 10
+- Required fields: PASSED
+- Category checks: PASSED
+- Duplicate checks: PASSED
+- KPI ID checks: PASSED
+
+Overall validation: PASSED
+
+## 6. RUN NEGATIVE VALIDATION
+
+Temporarily changed the first KPI category to InvalidCategory.
+
+Expected result:
+KPI validation failed with an invalid category error.
+
+Restored the original CSV using the backup file.
+
+Ran validation again:
+Overall Validation: PASSED
+
+## 7. PROJECT COMMIT
+
+git commit -m "Complete Day 152 procurement dashboard KPIs"
+
+Project commit: 019ed61
+
+## 8. PROJECT PUSH
+
+git push origin main
+
+Project push: Successful
+
+## 9. MARK DAILY TASK COMPLETED
+
+python daily_github.py --task 152 --complete
+
+Daily task status: COMPLETED
+
+## 10. ANNUAL TRACKER
+
+Update:
+Daily Tracker 2026
+
+Entry:
+Day 152 | 15-Dec-2026 | Power BI | Document 10 useful procurement dashboard KPIs | Completed
+
+## 11. FINAL VERIFICATION
+
+git status
+git log -4 --oneline
+python daily_github.py --task 152
