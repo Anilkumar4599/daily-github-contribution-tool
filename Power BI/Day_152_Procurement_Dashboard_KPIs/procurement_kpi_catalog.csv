@@ -1,0 +1,11 @@
+KPI_ID,KPI_Name,Category,Definition,Calculation,Unit,Required_Data
+KPI-01,Total Procurement Spend,Cost,Total value of purchase orders excluding GST,SUM(PO_Line_Value_Ex_GST),INR,PO number; PO status; PO line value excluding GST
+KPI-02,Total Purchase Orders,Volume,Count of unique non-cancelled purchase orders,DISTINCTCOUNT(PO_Number),Count,PO number; PO status
+KPI-03,Average PO Value,Cost,Average basic value per non-cancelled purchase order,Total Procurement Spend / Total Purchase Orders,INR per PO,PO number; PO line value excluding GST; PO status
+KPI-04,On-Time Delivery Percentage,Delivery,Percentage of completed deliveries received on or before supplier commitment date,On-time completed POs / Total completed POs * 100,Percent,PO number; committed date; final receipt date; PO status
+KPI-05,Material Receipt Completion Percentage,Inventory,Percentage of ordered quantity received,Total quantity received / Total quantity ordered * 100,Percent,PO line; ordered quantity; received quantity; PO status
+KPI-06,Pending Material Quantity,Inventory,Quantity still awaiting receipt,SUM(MAX(ordered quantity - received quantity; 0)),Units,PO line; ordered quantity; received quantity; PO status
+KPI-07,Supplier Defect Rate,Quality,Percentage of received units identified as defective,Defective quantity / Received quantity * 100,Percent,Supplier; received quantity; defective quantity
+KPI-08,PO Approval Cycle Time,Process,Average days between purchase request and approval,AVERAGE(Approval Date - Request Date),Days,Request ID; request date; approval date; approval status
+KPI-09,Invoice Payment Cycle Time,Finance,Average days between invoice receipt and payment for paid invoices,AVERAGE(Payment Date - Invoice Date),Days,PO number; invoice date; payment date; invoice status
+KPI-10,Procurement Cost Savings Percentage,Cost,Savings against an agreed baseline cost for comparable items,(Baseline Spend - Actual Spend) / Baseline Spend * 100,Percent,Item; quantity; baseline unit cost; actual unit cost
