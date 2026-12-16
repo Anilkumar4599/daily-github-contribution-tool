@@ -1,0 +1,18 @@
+Field_Name,Data_Type,Description,Business_Use,Allowed_Values,Validation_Rule,Example_Value
+QC_Record_ID,Text,Unique quality inspection reference,Identify each QC inspection,Unique,Must follow QC-001 format,QC-001
+QC_Date,Date,Date of quality inspection,Daily and monthly QC trends,YYYY-MM-DD,Must be a valid date,2026-12-01
+Project,Text,Project associated with the inspected kit,Project-wise QC performance,Non-empty,Must not be blank,Project Alpha
+Kit_ID,Text,Unique kit reference,Kit-level quality tracking,Unique per inspection,Must not be blank,KIT-001
+Serial_Number,Text,Serial number of inspected unit,Equipment traceability,Non-empty,Must not be blank,SN10001
+Item_Category,Category,Category of inspected equipment,Item-wise defect analysis,Camera;Main Unit;HDD;Sensor;Cable;Other,Must belong to approved category list,Camera
+Inspection_Result,Category,Final result of QC inspection,First pass yield and inspection status,Pass;Fail;Rework;Pending,Must belong to approved result list,Fail
+Defect_Count,Whole Number,Number of defects identified during inspection,Defect volume analysis,Zero or positive integer,Must be zero or greater,2
+Defect_Description,Text,Description of identified defect,Defect investigation and reporting,Text or None,Required when inspection result is Fail or Rework,Camera image not clear
+Defect_Severity,Category,Severity assigned to the defect,Severity-wise defect analysis,Critical;High;Medium;Low;Not Applicable,Must belong to approved severity list,Critical
+Defect_Owner,Category,Team responsible for defect resolution,Ownership-wise defect analysis,HW;SW;EDGE;Other;Not Applicable,Must belong to approved owner list,HW
+Root_Cause_Category,Category,Identified defect root cause,Recurring defect and RCA analysis,Hardware;Software;Firmware;Installation;Configuration;Other;Not Applicable,Must belong to approved root cause list,Hardware
+Tested_By,Text,Name or ID of QC engineer,Inspector-wise performance,Non-empty,Must not be blank,QC Engineer 01
+Retest_Date,Date,Date of retesting after correction,Rework and retest monitoring,YYYY-MM-DD or blank,Must be valid date when provided,2026-12-03
+Closure_Date,Date,Date when defect or issue was closed,Defect closure tracking,YYYY-MM-DD or blank,Must be valid date when provided,2026-12-04
+Defect_Status,Category,Current defect resolution status,Open defect and closure monitoring,Open;In Progress;Closed;Not Applicable,Must belong to approved status list,In Progress
+Remarks,Text,Additional inspection observations,Management review and follow-up,Optional text,Can be blank,Awaiting replacement

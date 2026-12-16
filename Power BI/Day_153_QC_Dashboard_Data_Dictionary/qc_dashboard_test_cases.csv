@@ -1,0 +1,7 @@
+Test_Case_ID,Field_Name,Input_Value,Expected_Result,Scenario
+TC-01,QC_Record_ID,QC-001,VALID,Valid QC inspection reference
+TC-02,Defect_Severity,Critical,VALID,Valid critical defect severity
+TC-03,Defect_Severity,Urgent,INVALID,Invalid defect severity
+TC-04,Inspection_Result,Pass,VALID,Valid inspection result
+TC-05,Inspection_Result,Approved,INVALID,Invalid inspection result
+TC-06,QC_Record_ID,<BLANK>,INVALID,Missing mandatory QC record ID
