@@ -1,0 +1,86 @@
+# DAY 154 – GIT COMMANDS HISTORY
+
+**Project:** Shipment Performance Dashboard Layout
+**Date:** 17-Dec-2026
+**Domain:** Power BI
+
+## 1. SELECT TASK
+
+python daily_github.py
+
+Task selected: #154
+
+## 2. CREATE PROJECT FOLDER
+
+mkdir -p "Power BI/Day_154_Shipment_Dashboard_Layout"
+
+## 3. CREATE PROJECT FILE
+
+shipment_dashboard_layout.md
+
+## 4. PROJECT CONTENT
+
+- Dashboard objective
+- Dashboard filters and slicers
+- KPI card definitions
+- Shipment type analysis
+- Shipment status analysis
+- Project-wise shipment analysis
+- Shipment trend
+- Reverse pickup monitoring
+- Detailed shipment table
+- Example input
+- Expected output
+- Validation checklist
+- Business benefits
+
+## 5. VALIDATION RESULTS
+
+Total shipment records: 8
+Total shipment quantity: 45
+
+New Kit quantity: 30
+Spare quantity: 12
+Reverse Pickup quantity: 3
+
+Forward shipments: 6
+Reverse Pickup requests: 2
+
+Project-wise quantities:
+- BFSI: 30
+- Retail: 11
+- Other Projects: 4
+
+All sample totals reconciled.
+
+## 6. PROJECT COMMIT
+
+git commit -m "Complete Day 154 shipment dashboard layout"
+
+Project commit: b6463e6
+
+## 7. PROJECT PUSH
+
+git push origin main
+
+Project push: Successful
+
+## 8. MARK DAILY TASK COMPLETED
+
+python daily_github.py --task 154 --complete
+
+Daily task status: COMPLETED
+
+## 9. ANNUAL TRACKER
+
+Update:
+Daily Tracker 2026
+
+Entry:
+Day 154 | 17-Dec-2026 | Power BI | Design a shipment dashboard layout in markdown | Completed
+
+## 10. FINAL VERIFICATION
+
+git status
+git log -4 --oneline
+python daily_github.py --task 154
