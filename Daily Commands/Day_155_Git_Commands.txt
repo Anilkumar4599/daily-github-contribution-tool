@@ -1,0 +1,80 @@
+# DAY 155 – GIT COMMANDS HISTORY
+
+**Project:** Inventory DAX Measures
+**Date:** 20-Dec-2026
+**Domain:** Power BI
+
+## 1. SELECT TASK
+
+python daily_github.py
+
+Task selected: #155
+
+## 2. CREATE PROJECT FOLDER
+
+mkdir -p "Power BI/Day_155_Inventory_DAX_Measures"
+
+## 3. CREATE PROJECT FILE
+
+inventory_dax_measures.md
+
+## 4. DOCUMENTED DAX MEASURES
+
+1. Total Items
+2. Total Opening Stock
+3. Total Received Quantity
+4. Total Issued Quantity
+5. Closing Stock Quantity
+6. Total Inventory Value
+7. Items Below Minimum Stock
+8. Stock Status
+
+## 5. SAMPLE CALCULATION RESULTS
+
+Total Items: 5
+Opening Stock: 127
+Received Quantity: 43
+Issued Quantity: 70
+Closing Stock: 100
+Inventory Value: Rs. 364,750
+Items Below Minimum Stock: 2
+
+## 6. PROJECT VALIDATION
+
+- Eight measure headings verified.
+- Expected results included.
+- Inventory calculations reconciled.
+- Markdown formatting checked.
+- git diff --cached --check passed.
+
+## 7. PROJECT COMMIT
+
+git commit -m "Complete Day 155 inventory DAX measures"
+
+Project commit: c46005e
+
+## 8. PROJECT PUSH
+
+git push origin main
+
+Project push: Successful
+
+## 9. MARK DAILY TASK COMPLETED
+
+python daily_github.py --task 155 --complete
+
+Daily task status: COMPLETED
+
+## 10. ANNUAL TRACKER
+
+Update:
+Daily Tracker 2026
+
+Entry:
+Day 155 | 20-Dec-2026 | Power BI | Document useful DAX measures for inventory analysis | Completed
+
+## 11. FINAL VERIFICATION
+
+git status
+git log -4 --oneline
+python daily_github.py --task 155
