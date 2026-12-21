@@ -1,0 +1,87 @@
+# DAY 156 – GIT COMMANDS HISTORY
+
+**Project:** Management Dashboard Specification
+**Date:** 21-Dec-2026
+**Domain:** Power BI
+
+## 1. SELECT TASK
+
+python daily_github.py
+
+Task selected: #156
+
+## 2. CREATE PROJECT FOLDER
+
+mkdir -p "Power BI/Day_156_Management_Dashboard_Specification"
+
+## 3. PROJECT FILES
+
+1. management_dashboard_sample.csv
+2. management_dashboard_specification.md
+3. validate_management_dashboard.py
+
+## 4. SAMPLE DATASET
+
+- Reporting month: December 2026
+- Projects: 4
+- Procurement value: Rs. 11,50,000
+- Planned kits: 330
+- Shipped kits: 300
+- QC tested: 314
+- QC passed: 300
+- QC failed: 14
+- POs raised: 23
+- POs on time: 19
+
+## 5. PYTHON VALIDATION
+
+Compilation:
+python -m py_compile "Power BI/Day_156_Management_Dashboard_Specification/validate_management_dashboard.py"
+
+Execution:
+python "Power BI/Day_156_Management_Dashboard_Specification/validate_management_dashboard.py"
+
+Validation results:
+- Total checks: 15
+- Passed: 15
+- Failed: 0
+
+Verified KPIs:
+- Pending kits: 30
+- Shipment achievement: 90.91%
+- QC pass rate: 95.54%
+- PO on-time rate: 82.61%
+
+Overall validation: PASSED
+
+## 6. PROJECT COMMIT
+
+git commit -m "Complete Day 156 management dashboard specification"
+
+Project commit: 4921bd5
+
+## 7. PROJECT PUSH
+
+git push origin main
+
+Project push: Successful
+
+## 8. MARK DAILY TASK COMPLETED
+
+python daily_github.py --task 156 --complete
+
+Daily task status: COMPLETED
+
+## 9. ANNUAL TRACKER
+
+Update:
+Daily Tracker 2026
+
+Entry:
+Day 156 | 21-Dec-2026 | Power BI | Create a sample management dashboard specification | Completed
+
+## 10. FINAL VERIFICATION
+
+git status
+git log -4 --oneline
+python daily_github.py --task 156

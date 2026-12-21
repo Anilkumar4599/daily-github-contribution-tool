@@ -628,5 +628,11 @@
     "domain": "Power BI",
     "task": "Document useful DAX measures for inventory analysis.",
     "completed": true
+  },
+  "2026-12-21": {
+    "task_id": 156,
+    "domain": "Power BI",
+    "task": "Create a sample management dashboard specification.",
+    "completed": true
   }
 }
