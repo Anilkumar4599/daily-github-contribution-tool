@@ -1,0 +1,9 @@
+Defect_ID,QC_Date,Project,Kit_ID,Item_Category,Defect_Severity,Defect_Status,Defect_Owner,Root_Cause_Category,Retest_Due_Date,Closure_Date
+DF-001,2026-12-01,BFSI,KIT-1001,Main Unit,Critical,Open,Hardware,Component Failure,2026-12-23,
+DF-002,2026-12-02,BFSI,KIT-1002,Camera,High,In Progress,Vendor,Manufacturing Defect,2026-12-24,
+DF-003,2026-12-03,Retail,KIT-2001,Sensor,Medium,Closed,QC,QC Process,2026-12-06,2026-12-07
+DF-004,2026-12-05,Retail,KIT-2002,HDD,Low,Closed,Supplier,Supplier Quality,2026-12-08,2026-12-09
+DF-005,2026-12-08,ATM Upgrade,KIT-3001,Main Unit,High,Retest Pending,Hardware,Assembly Error,2026-12-23,
+DF-006,2026-12-10,BFSI,KIT-1003,Cable,Medium,Open,Field Team,Installation Damage,2026-12-24,
+DF-007,2026-12-12,Other Projects,KIT-4001,Camera,Low,Closed,QC,QC Process,2026-12-15,2026-12-16
+DF-008,2026-12-14,ATM Upgrade,KIT-3002,Sensor,Critical,In Progress,Vendor,Component Failure,2026-12-26,
