@@ -1,0 +1,9 @@
+PO_ID,Vendor,PO_Date,Promised_Date,Actual_Receipt_Date,Item_Category,Qty_Ordered,Qty_Received,Defective_Qty,PO_Value,Delivery_Status
+PO-001,PRAMA,2026-11-01,2026-11-10,2026-11-09,Main Unit,100,100,2,250000,On Time
+PO-002,PRAMA,2026-11-12,2026-11-20,2026-11-23,Camera,80,80,4,200000,Late
+PO-003,Oasis,2026-11-03,2026-11-12,2026-11-12,Storage,60,60,0,150000,On Time
+PO-004,Oasis,2026-11-15,2026-11-25,2026-11-24,HDD,50,45,1,125000,On Time
+PO-005,Texecom,2026-11-05,2026-11-15,2026-11-20,Sensor,40,38,4,180000,Late
+PO-006,Texecom,2026-11-18,2026-11-28,,Main Unit,70,0,0,210000,Pending
+PO-007,Aditya Infotech,2026-11-07,2026-11-17,2026-11-16,Camera,30,30,0,90000,On Time
+PO-008,Aditya Infotech,2026-11-21,2026-12-01,2026-12-03,Storage,70,70,7,210000,Late
